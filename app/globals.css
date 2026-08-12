@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0A0A0A;
+  --color-paper: #FAF9F7;
+  --color-grey-60: #6B6B6B;
+  --color-grey-20: #C9C7C4;
+  --color-line: #E8E6E3;
+
+  --font-display: var(--font-bodoni), Georgia, serif;
+  --font-body: var(--font-inter-tight), system-ui, sans-serif;
+
+  --tracking-label: 0.18em;
+}
+
+/*
+  Única cor fora da paleta de cinco tons, por decisão do cliente. Existe só
+  para as estrelas da nota: amarelo é a convenção universal de avaliação e
+  comunica mais rápido que qualquer solução monocromática. Dourado quente em
+  vez de amarelo puro, para conversar com o preto e branco editorial.
+  Não usar em nenhum outro lugar.
+
+  Declarada aqui e não no `@theme`: o Tailwind 4 descarta do CSS final os
+  tokens que nenhuma classe utilitária referencia, e esta é consumida via
+  `var()` dentro do SVG. No `@theme` ela sumia do build e a estrela saía branca.
+*/
+:root {
+  --color-star: #E0B44A;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Escala display fluida. Nunca quebra no mobile. */
+.text-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 11vw, 11rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.text-display-sm {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.section-pad {
+  padding-block: clamp(96px, 14vh, 200px);
+}
+
+/* Máscara para o reveal linha a linha. */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+  /*
+    Com line-height 0.92 a caixa da linha fica menor que os glifos, e o
+    overflow hidden decepa os diacríticos: "INOVAÇÃO" era exibido sem o til.
+    O padding devolve o espaço e a margem negativa mantém o espaçamento
+    original entre as linhas.
+  */
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

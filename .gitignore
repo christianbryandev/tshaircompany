@@ -1,0 +1,26 @@
+node_modules/
+node_modules-partial/
+.next/
+out/
+.superpowers/
+.tmp-frames/
+.tmp-hero1/
+.tmp-sala/
+.next-stale/
+.claude/
+docs/
+midias/
+NOVO-CLIENTE.md
+AGENTS.md
+CLAUDE.md
+media-source/video/
+
+# next.js / typescript build artifacts
+*.tsbuildinfo
+.env*
+npm-debug.log*
+.DS_Store
+
+# public/media/ NAO entra aqui: sao os videos e fotos ja otimizados que o site
+# serve em producao. Sem eles versionados a Vercel publica um site sem nenhuma
+# midia. Regenerar no build custaria ~20min por deploy.
